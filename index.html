@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARNIS PE Ultimate Edition - Neighborhood Time Machine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>ARNIS PE Ultimate Edition</h1>
+            <p>Convert your neighborhood layouts from 2007 through 2026 into playable Minecraft & ClassiCube worlds</p>
+        </header>
+
+        <main class="workspace">
+            <!-- Sidebar Controls -->
+            <div class="control-panel">
+                <h3>Ultimate Generation Settings</h3>
+
+                <!-- Screenshot Upload (Primary Input) -->
+                <div class="control-group highlight-upload">
+                    <label for="screenshotUpload"><strong>1. Upload Reference Screenshot:</strong></label>
+                    <input type="file" id="screenshotUpload" accept="image/*">
+                    <p class="upload-hint">Upload a clean map or layout shot for the generator to parse into blocks.</p>
+                </div>
+
+                <!-- Year Switcher -->
+                <div class="control-group">
+                    <label for="yearSelect">2. Historical Year:</label>
+                    <select id="yearSelect">
+                        <option value="2007">2007</option>
+                        <option value="2008">2008</option>
+                        <option value="2009">2009</option>
+                        <option value="2010">2010</option>
+                        <option value="2011">2011</option>
+                        <option value="2012">2012</option>
+                        <option value="2013">2013</option>
+                        <option value="2014">2014</option>
+                        <option value="2015">2015</option>
+                        <option value="2016">2016</option>
+                        <option value="2017">2017</option>
+                        <option value="2018">2018</option>
+                        <option value="2019">2019</option>
+                        <option value="2020">2020</option>
+                        <option value="2021">2021</option>
+                        <option value="2022">2022</option>
+                        <option value="2023">2023</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026" selected>2026</option>
+                    </select>
+                </div>
+
+                <!-- Version Targeting -->
+                <div class="control-group">
+                    <label for="versionTarget">3. Target Version & Grid Size:</label>
+                    <select id="versionTarget">
+                        <optgroup label="Massive Infinite Grids (4000x4000)">
+                            <option value="0.14.0">MCPE 0.14.0 / Win10 (4000x4000)</option>
+                            <option value="1.2">MCPE / Bedrock 1.2 (4000x4000)</option>
+                        </optgroup>
+                        <optgroup label="Finite Legacy Grids (128x128 Locked)">
+                            <option value="0.1.0">MCPE 0.1.0 - 0.30 (128x128 Locked)</option>
+                            <option value="classicube">ClassiCube (.fcm) (128x128 Locked)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Car & Pavement Toggles -->
+                <div class="control-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="spawnCars"> Put cars on all my world
+                    </label>
+                    <label>
+                        <input type="checkbox" id="noPavement" checked> No pavements
+                    </label>
+                </div>
+
+                <!-- Progress & Download -->
+                <button id="generateBtn" class="action-btn">Generate Ultimate World</button>
+                
+                <div id="progressContainer" class="hidden">
+                    <p id="progressText">Analyzing pixels... 0%</p>
+                    <div class="progress-bar"><div id="progressFill"></div></div>
+                </div>
+
+                <div id="downloadSection" class="hidden">
+                    <button id="downloadBtn" class="action-btn download-btn">Download World Data</button>
+                    <p class="warning-note">⚠️ Note: Ready for ZArchiver and direct extraction into your game directory!</p>
+                </div>
+            </div>
+
+            <!-- OpenStreetMap Live Preview Display Area -->
+            <div class="map-container">
+                <div id="map">
+                    <iframe 
+                        width="100%" 
+                        height="100%" 
+                        frameborder="0" 
+                        scrolling="no" 
+                        marginheight="0" 
+                        marginwidth="0" 
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=-81.5,28.3,-81.2,28.6&layer=mapnik" 
+                        style="border: 0;">
+                    </iframe>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

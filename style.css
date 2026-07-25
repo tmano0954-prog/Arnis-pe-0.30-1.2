@@ -1,0 +1,189 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #0f0f0f;
+    color: #e0e0e0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+header {
+    background-color: #161616;
+    padding: 15px 20px;
+    border-bottom: 2px solid #2a2a2a;
+    text-align: center;
+}
+
+header h1 {
+    color: #4CAF50;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.workspace {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Control Sidebar */
+.control-panel {
+    width: 380px;
+    background-color: #141414;
+    border-right: 2px solid #2a2a2a;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.control-panel h3 {
+    margin-bottom: 15px;
+    color: #fff;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #2a2a2a;
+    padding-bottom: 8px;
+}
+
+.control-group {
+    margin-bottom: 16px;
+}
+
+.highlight-upload {
+    background-color: #1a231a;
+    border: 1px dashed #4CAF50;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.upload-hint {
+    font-size: 0.75rem;
+    color: #8bc34a;
+    margin-top: 6px;
+    line-height: 1.3;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    color: #ccc;
+}
+
+.control-group select,
+.control-group input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    background-color: #1f1f1f;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 4px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* Buttons */
+.action-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 10px;
+}
+
+.action-btn:hover {
+    background-color: #43a047;
+}
+
+.download-btn {
+    background-color: #1e88e5;
+}
+
+.download-btn:hover {
+    background-color: #1976d2;
+}
+
+/* Progress & Warnings */
+.hidden {
+    display: none;
+}
+
+#progressContainer {
+    margin-top: 15px;
+}
+
+#progressText {
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: #bbb;
+}
+
+.progress-bar {
+    width: 100%;
+    background-color: #222;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background-color: #4CAF50;
+    transition: width 0.1s linear;
+}
+
+.warning-note {
+    font-size: 0.75rem;
+    color: #ffb74d;
+    margin-top: 8px;
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* Map / Preview Display Area */
+.map-container {
+    flex: 1;
+    background-color: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #1a1a1a 0%, #0a0a0a 100%);
+}
